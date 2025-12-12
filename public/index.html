@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILOVEPDFPERSONAL - Herramienta de PDF</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>ILOVEPDFPERSONAL</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" data-tool="merge">Unir PDF</a></li>
+                    <li><a href="#" data-tool="split">Dividir PDF</a></li>
+                    <li><a href="#" data-tool="compress">Comprimir PDF</a></li>
+                    <li><a href="#" data-tool="rotate">Rotar PDF</a></li>
+                    <li><a href="#" data-tool="protect">Proteger PDF</a></li>
+                    <li><a href="#" data-tool="unlock">Desbloquear PDF</a></li>
+                    <li><a href="#" data-tool="organize">Organizar Páginas</a></li>
+                    <li><a href="#" data-tool="convert">Convertir PDF</a></li>
+                    <li><a href="#" data-tool="pdfa">PDF/A</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="merge-tool" class="tool-section active">
+            <h2>Unir PDFs</h2>
+            <form id="merge-form" enctype="multipart/form-data">
+                <div class="upload-area" id="merge-upload">
+                    <p>Arrastra y suelta tus archivos PDF aquí o haz clic para seleccionar</p>
+                    <input type="file" id="merge-files" name="files" accept=".pdf" multiple>
+                </div>
+                <button type="submit">Unir PDFs</button>
+            </form>
+        </section>
+
+        <section id="split-tool" class="tool-section">
+            <h2>Dividir PDF</h2>
+            <form id="split-form" enctype="multipart/form-data">
+                <div class="upload-area" id="split-upload">
+                    <p>Selecciona el PDF a dividir</p>
+                    <input type="file" id="split-file" name="file" accept=".pdf">
+                </div>
+                <div class="form-group">
+                    <label for="start-page">Página inicial:</label>
+                    <input type="number" id="start-page" name="startPage" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="end-page">Página final:</label>
+                    <input type="number" id="end-page" name="endPage" min="1" required>
+                </div>
+                <button type="submit">Dividir PDF</button>
+            </form>
+        </section>
+
+        <section id="compress-tool" class="tool-section">
+            <h2>Comprimir PDF</h2>
+            <form id="compress-form" enctype="multipart/form-data">
+                <div class="upload-area" id="compress-upload">
+                    <p>Selecciona el PDF a comprimir</p>
+                    <input type="file" id="compress-file" name="file" accept=".pdf">
+                </div>
+                <div class="form-group">
+                    <label for="quality">Calidad de compresión:</label>
+                    <select id="quality" name="quality">
+                        <option value="low">Alta compresión (baja calidad)</option>
+                        <option value="medium" selected>Compresión media</option>
+                        <option value="high">Baja compresión (alta calidad)</option>
+                    </select>
+                </div>
+                <button type="submit">Comprimir PDF</button>
+            </form>
+        </section>
+
+        <section id="rotate-tool" class="tool-section">
+            <h2>Rotar PDF</h2>
+            <form id="rotate-form" enctype="multipart/form-data">
+                <div class="upload-area" id="rotate-upload">
+                    <p>Selecciona el PDF a rotar</p>
+                    <input type="file" id="rotate-file" name="file" accept=".pdf">
+                </div>
+                <div class="form-group">
+                    <label for="angle">Ángulo de rotación:</label>
+                    <select id="angle" name="angle">
+                        <option value="90">90°</option>
+                        <option value="180" selected>180°</option>
+                        <option value="270">270°</option>
+                    </select>
+                </div>
+                <button type="submit">Rotar PDF</button>
+            </form>
+        </section>
+
+        <section id="protect-tool" class="tool-section">
+            <h2>Proteger PDF</h2>
+            <form id="protect-form" enctype="multipart/form-data">
+                <div class="upload-area" id="protect-upload">
+                    <p>Selecciona el PDF a proteger</p>
+                    <input type="file" id="protect-file" name="file" accept=".pdf">
+                </div>
+                <div class="form-group">
+                    <label for="protect-password">Contraseña:</label>
+                    <input type="password" id="protect-password" name="password" required>
+                </div>
+                <button type="submit">Proteger PDF</button>
+            </form>
+        </section>
+
+        <section id="unlock-tool" class="tool-section">
+            <h2>Desbloquear PDF</h2>
+            <form id="unlock-form" enctype="multipart/form-data">
+                <div class="upload-area" id="unlock-upload">
+                    <p>Selecciona el PDF protegido</p>
+                    <input type="file" id="unlock-file" name="file" accept=".pdf">
+                </div>
+                <div class="form-group">
+                    <label for="unlock-password">Contraseña:</label>
+                    <input type="password" id="unlock-password" name="password" required>
+                </div>
+                <button type="submit">Desbloquear PDF</button>
+            </form>
+        </section>
+
+        <section id="organize-tool" class="tool-section">
+            <h2>Organizar Páginas</h2>
+            <form id="organize-form" enctype="multipart/form-data">
+                <div class="upload-area" id="organize-upload">
+                    <p>Selecciona el PDF para organizar sus páginas</p>
+                    <input type="file" id="organize-file" name="file" accept=".pdf">
+                </div>
+                <div class="form-group">
+                    <label for="page-order">Orden de páginas (separadas por comas):</label>
+                    <input type="text" id="page-order" name="pageOrder" placeholder="Ej: 3,1,2,4" required>
+                </div>
+                <button type="submit">Organizar Páginas</button>
+            </form>
+        </section>
+
+        <section id="convert-tool" class="tool-section">
+            <h2>Convertir PDF</h2>
+            <form id="convert-form" enctype="multipart/form-data">
+                <div class="upload-area" id="convert-upload">
+                    <p>Selecciona el archivo a convertir</p>
+                    <input type="file" id="convert-file" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.png">
+                </div>
+                <div class="form-group">
+                    <label for="convert-format">Formato de salida:</label>
+                    <select id="convert-format" name="format">
+                        <option value="word">Word (.docx)</option>
+                        <option value="powerpoint">PowerPoint (.pptx)</option>
+                        <option value="excel">Excel (.xlsx)</option>
+                        <option value="jpg">Imagen JPG (.jpg)</option>
+                    </select>
+                </div>
+                <button type="submit">Convertir Archivo</button>
+            </form>
+        </section>
+
+        <section id="pdfa-tool" class="tool-section">
+            <h2>Convertir a PDF/A</h2>
+            <form id="pdfa-form" enctype="multipart/form-data">
+                <div class="upload-area" id="pdfa-upload">
+                    <p>Selecciona el PDF a convertir a PDF/A</p>
+                    <input type="file" id="pdfa-file" name="file" accept=".pdf">
+                </div>
+                <button type="submit">Convertir a PDF/A</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>ILOVEPDFPERSONAL - Programa de uso personal para trabajar con archivos PDF</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
